@@ -1,0 +1,68 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Checkerboard pattern -->
+    <pattern id="checkers" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#f8fafc"/>
+      <rect x="0" y="0" width="30" height="30" fill="#f43f5e"/>
+      <rect x="30" y="30" width="30" height="30" fill="#f43f5e"/>
+    </pattern>
+
+    <!-- Neon Glow -->
+    <filter id="neon">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="shadow">
+      <feDropShadow dx="5" dy="5" stdDeviation="3" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- Jukebox arches -->
+      <path d="M 50 180 A 250 100 0 0 1 550 180 L 550 400 L 50 400 Z" fill="black"/>
+      <path d="M 50 580 A 250 100 0 0 1 550 580 L 550 800 L 50 800 Z" fill="black"/>
+      <path d="M 50 980 A 250 100 0 0 1 550 980 L 550 1200 L 50 1200 Z" fill="black"/>
+      <path d="M 50 1380 A 250 100 0 0 1 550 1380 L 550 1600 L 50 1600 Z" fill="black"/>
+    </mask>
+
+    <g id="vinyl" filter="url(#shadow)">
+      <circle cx="40" cy="40" r="40" fill="#111827"/>
+      <circle cx="40" cy="40" r="15" fill="#f43f5e"/>
+      <circle cx="40" cy="40" r="4" fill="white"/>
+      <circle cx="40" cy="40" r="30" fill="none" stroke="#1f2937" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Checkerboard Floor -->
+    <rect width="600" height="1800" fill="url(#checkers)"/>
+    
+    <!-- Glossy reflection on tiles -->
+    <linearGradient id="floor-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.6)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </linearGradient>
+    <rect width="600" height="1800" fill="url(#floor-gloss)"/>
+
+    <!-- Jukebox Chrome Borders -->
+    <path d="M 40 180 A 260 110 0 0 1 560 180 L 560 410 L 40 410 Z" fill="none" stroke="#e2e8f0" stroke-width="20" filter="url(#shadow)"/>
+    <path d="M 40 580 A 260 110 0 0 1 560 580 L 560 810 L 40 810 Z" fill="none" stroke="#e2e8f0" stroke-width="20" filter="url(#shadow)"/>
+    <path d="M 40 980 A 260 110 0 0 1 560 980 L 560 1210 L 40 1210 Z" fill="none" stroke="#e2e8f0" stroke-width="20" filter="url(#shadow)"/>
+    <path d="M 40 1380 A 260 110 0 0 1 560 1380 L 560 1610 L 40 1610 Z" fill="none" stroke="#e2e8f0" stroke-width="20" filter="url(#shadow)"/>
+
+    <!-- Neon Accents -->
+    <path d="M 60 180 A 240 90 0 0 1 540 180" fill="none" stroke="#38bdf8" stroke-width="6" filter="url(#neon)"/>
+    <path d="M 60 580 A 240 90 0 0 1 540 580" fill="none" stroke="#22d3ee" stroke-width="6" filter="url(#neon)"/>
+    <path d="M 60 980 A 240 90 0 0 1 540 980" fill="none" stroke="#38bdf8" stroke-width="6" filter="url(#neon)"/>
+    <path d="M 60 1380 A 240 90 0 0 1 540 1380" fill="none" stroke="#22d3ee" stroke-width="6" filter="url(#neon)"/>
+
+    <use href="#vinyl" x="-10" y="360" transform="scale(1.5)"/>
+    <use href="#vinyl" x="480" y="750" transform="scale(1.2) rotate(45)"/>
+    <use href="#vinyl" x="-20" y="1150" transform="scale(1.8)"/>
+    <use href="#vinyl" x="450" y="1550" transform="scale(1.3) rotate(30)"/>
+  </g>
+</svg>

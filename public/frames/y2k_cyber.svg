@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="600" height="1800">
+  <defs>
+    <!-- Iridescent Gradient Map -->
+    <linearGradient id="iridescent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CA73FF" />
+      <stop offset="25%" stop-color="#4CB8C4" />
+      <stop offset="50%" stop-color="#FF5E62" />
+      <stop offset="75%" stop-color="#E29587" />
+      <stop offset="100%" stop-color="#CA73FF" />
+    </linearGradient>
+
+    <!-- Duo Grid Windows 98 Masking -->
+    <mask id="y2k-holes">
+      <rect width="600" height="1800" fill="white" />
+      
+      <!-- Top Huge Abstract Panel -->
+      <path d="M 40 100 
+               L 560 100 
+               C 560 100 600 300 540 500 
+               C 480 700 560 850 560 850 
+               L 40 850 
+               C 40 850 -20 600 30 400 
+               C 80 200 40 100 40 100 Z" fill="black" />
+
+      <!-- Bottom Huge Abstract Panel -->
+      <path d="M 40 950 
+               L 560 950 
+               C 560 950 500 1150 540 1350 
+               C 580 1550 560 1700 560 1700 
+               L 40 1700 
+               C 40 1700 100 1500 30 1300 
+               C -40 1100 40 950 40 950 Z" fill="black" />
+    </mask>
+
+    <g id="cyberstar">
+      <path d="M0,20 Q10,10 20,0 Q10,10 20,20 Q10,10 0,20 Q10,10 0,0" fill="#FFF" />
+      <polygon points="10,0 12,8 20,10 12,12 10,20 8,12 0,10 8,8" fill="#FFF" />
+    </g>
+  </defs>
+
+  <rect width="600" height="1800" fill="url(#iridescent)" mask="url(#y2k-holes)" />
+
+  <!-- Cyber Heart outlines inside the frame gaps -->
+  <!-- Top gap element -->
+  <path d="M 300 50 L 330 20 L 360 50 L 330 80 Z" fill="none" stroke="#FFFF00" stroke-width="4" />
+  <path d="M -50 450 L 650 450" fill="none" stroke="#00FFFF" stroke-width="20" stroke-dasharray="10 30" opacity="0.6"/>
+
+  <!-- Center divider elements -->
+  <rect x="100" y="880" width="400" height="40" rx="20" fill="#111" />
+  <text x="300" y="908" font-family="'Courier New', Courier, monospace" font-size="24" fill="#00FFCC" font-weight="bold" text-anchor="middle">LOADING_1999.EXE</text>
+
+  <!-- Giant Retro Windows 98 Border effect around holes -->
+  <!-- We'll trace the top hole with a sharp stroke -->
+  <path d="M 40 100 L 560 100 C 560 100 600 300 540 500 C 480 700 560 850 560 850 L 40 850 C 40 850 -20 600 30 400 C 80 200 40 100 40 100 Z" fill="none" stroke="white" stroke-width="6" />
+  <!-- Drop shadow equivalent line -->
+  <path d="M 45 105 L 565 105 C 565 105 605 305 545 505 C 485 705 565 855 565 855 L 45 855 C 45 855 -15 605 35 405 C 85 205 45 105 45 105 Z" fill="none" stroke="#FF00FF" stroke-width="6" opacity="0.5" />
+
+  <path d="M 40 950 L 560 950 C 560 950 500 1150 540 1350 C 580 1550 560 1700 560 1700 L 40 1700 C 40 1700 100 1500 30 1300 C -40 1100 40 950 40 950 Z" fill="none" stroke="white" stroke-width="6" />
+
+  <!-- Cyber Hearts -->
+  <path d="M 300 1740 C 300 1740 250 1700 210 1700 C 170 1700 170 1760 210 1790 L 300 1850 L 390 1790 C 430 1760 430 1700 390 1700 C 350 1700 300 1740 300 1740 Z" fill="#FF00FF" stroke="#00FFFF" stroke-width="8" transform="translate(0, -90) scale(0.6) translate(200, 1500)" />
+  <path d="M 300 1740 C 300 1740 250 1700 210 1700 C 170 1700 170 1760 210 1790 L 300 1850 L 390 1790 C 430 1760 430 1700 390 1700 C 350 1700 300 1740 300 1740 Z" fill="none" stroke="white" stroke-width="4" transform="translate(0, -90) scale(0.6) translate(200, 1500)" />
+
+  <path d="M 300 1740 C 300 1740 250 1700 210 1700 C 170 1700 170 1760 210 1790 L 300 1850 L 390 1790 C 430 1760 430 1700 390 1700 C 350 1700 300 1740 300 1740 Z" fill="#00FFFF" stroke="#FF00FF" stroke-width="8" transform="translate(0, -90) scale(0.4) translate(-400, 200) rotate(-30)" />
+
+  <!-- Stars & Crosses -->
+  <use href="#cyberstar" x="50" y="50" transform="scale(3)" />
+  <use href="#cyberstar" x="180" y="280" transform="scale(2)" />
+  <use href="#cyberstar" x="40" y="440" transform="scale(4)" />
+  <use href="#cyberstar" x="170" y="560" transform="scale(3)" />
+
+  <text x="300" y="1760" font-family="'Courier New', Courier, monospace" font-size="40" fill="white" font-weight="900" letter-spacing="8" text-anchor="middle" style="text-shadow: 4px 4px 0px #FF00FF, -4px -4px 0px #00FFFF;">C Y B E R D R E A M</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="600" height="1800">
+  <defs>
+    <!-- Pink & White Grid Pattern -->
+    <pattern id="kpop-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#FFF0F5" />
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFB6C1" stroke-width="2" />
+    </pattern>
+
+    <!-- The Mask defining the transparent holes -->
+    <mask id="hole-mask">
+      <!-- Everything white stays visible -->
+      <rect width="600" height="1800" fill="white" />
+      <!-- Everything black becomes transparent (the photo slots) -->
+      <!-- Slot 1: Rounded Rect -->
+      <rect x="40" y="50" width="520" height="380" rx="30" fill="black" />
+      <!-- Slot 2: Heart -->
+      <path d="M 300 520 C 300 520 200 450 120 450 C 40 450 40 600 120 680 L 300 820 L 480 680 C 560 600 560 450 480 450 C 400 450 300 520 300 520 Z" fill="black" />
+      <!-- Slot 3: Heart -->
+      <path d="M 300 950 C 300 950 200 880 120 880 C 40 880 40 1030 120 1110 L 300 1250 L 480 1110 C 560 1030 560 880 480 880 C 400 880 300 950 300 950 Z" fill="black" />
+      <!-- Slot 4: Rounded Rect -->
+      <rect x="40" y="1300" width="520" height="380" rx="30" fill="black" />
+    </mask>
+
+    <g id="sparkle">
+        <path d="M 0 20 Q 20 20 20 0 Q 20 20 40 20 Q 20 20 20 40 Q 20 20 0 20 Z" fill="white"/>
+    </g>
+  </defs>
+
+  <!-- 1. Background with the transparent mask applied -->
+  <rect width="600" height="1800" fill="url(#kpop-grid)" mask="url(#hole-mask)" />
+
+  <!-- 2. Overlay Frames (Strokes around holes) -->
+  <rect x="40" y="50" width="520" height="380" rx="30" fill="none" stroke="#FF1493" stroke-width="8" stroke-dasharray="20 10" />
+  <rect x="40" y="1300" width="520" height="380" rx="30" fill="none" stroke="#FF1493" stroke-width="8" stroke-dasharray="20 10" />
+  
+  <path d="M 300 520 C 300 520 200 450 120 450 C 40 450 40 600 120 680 L 300 820 L 480 680 C 560 600 560 450 480 450 C 400 450 300 520 300 520 Z" fill="none" stroke="#FF69B4" stroke-width="12" />
+  <path d="M 300 950 C 300 950 200 880 120 880 C 40 880 40 1030 120 1110 L 300 1250 L 480 1110 C 560 1030 560 880 480 880 C 400 880 300 950 300 950 Z" fill="none" stroke="#FF69B4" stroke-width="12" />
+
+  <!-- 3. Decorative Overlays -->
+  
+  <!-- Black & Pink Hearts scattered -->
+  <path d="M 120 60 A 20 20 0 0 1 160 60 A 20 20 0 0 1 200 60 Q 200 90 160 120 Q 120 90 120 60 Z" fill="#111" transform="rotate(-15 160 90)" />
+  <path d="M 500 400 A 15 15 0 0 1 530 400 A 15 15 0 0 1 560 400 Q 560 422 530 445 Q 500 422 500 400 Z" fill="#FF1493" transform="rotate(25 530 422)" />
+  <path d="M 50 850 A 25 25 0 0 1 100 850 A 25 25 0 0 1 150 850 Q 150 887 100 925 Q 50 887 50 850 Z" fill="#111" transform="rotate(45 100 887)" />
+  <path d="M 450 1200 A 10 10 0 0 1 470 1200 A 10 10 0 0 1 490 1200 Q 490 1215 470 1230 Q 450 1215 450 1200 Z" fill="#FF69B4" />
+
+  <!-- Silver Sparkles -->
+  <use href="#sparkle" x="480" y="100" />
+  <use href="#sparkle" x="40" y="480" transform="scale(1.5) translate(-10, -100)" />
+  <use href="#sparkle" x="520" y="900" />
+  <use href="#sparkle" x="60" y="1650" transform="scale(0.8)" />
+
+  <!-- Handwriting / Doodles -->
+  <text x="300" y="1740" font-family="cursive, sans-serif" font-size="45" font-weight="900" fill="#111" text-anchor="middle" transform="rotate(-2 300 1740)">MY DIARY ♡ 2026</text>
+  <path d="M 150 1750 Q 300 1780 450 1750" fill="none" stroke="#FF1493" stroke-width="6" stroke-linecap="round" />
+</svg>

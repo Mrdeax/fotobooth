@@ -1,0 +1,73 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Plastic Texture/Filter -->
+    <filter id="plastic" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.1 0" in="noise" result="coloredNoise" />
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="screen" />
+    </filter>
+
+    <filter id="block-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="8" dy="8" stdDeviation="0" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+    
+    <!-- Lego block stud -->
+    <g id="stud">
+      <circle cx="15" cy="15" r="10" fill="inherit" />
+      <circle cx="15" cy="15" r="10" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+      <path d="M7 15 A8 8 0 0 1 15 7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cutout Mask -->
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <rect x="50" y="50" width="500" height="380" rx="5" fill="black"/>
+      <rect x="50" y="480" width="500" height="380" rx="5" fill="black"/>
+      <rect x="50" y="910" width="500" height="380" rx="5" fill="black"/>
+      <rect x="50" y="1340" width="500" height="380" rx="5" fill="black"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Base Background -->
+    <rect width="600" height="1800" fill="#E2E8F0" filter="url(#plastic)" />
+    
+    <!-- Primary Color Blocks framing the photos -->
+    <!-- Top red block -->
+    <rect x="20" y="20" width="560" height="440" rx="8" fill="#EF4444" filter="url(#block-shadow)"/>
+    <!-- Yellow block -->
+    <rect x="20" y="450" width="560" height="440" rx="8" fill="#FBBF24" filter="url(#block-shadow)"/>
+    <!-- Blue block -->
+    <rect x="20" y="880" width="560" height="440" rx="8" fill="#3B82F6" filter="url(#block-shadow)"/>
+    <!-- Green block -->
+    <rect x="20" y="1310" width="560" height="440" rx="8" fill="#10B981" filter="url(#block-shadow)"/>
+
+    <!-- Cutout inner shadows (simulated) -->
+    <!-- Handled by the real photos below acting as the lowest layer, but we can add inner borders -->
+    <rect x="45" y="45" width="510" height="390" rx="8" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="10"/>
+
+    <!-- Decorative Block Studs randomly placed -->
+    <!-- Red area studs -->
+    <use href="#stud" x="30" y="30" fill="#EF4444"/>
+    <use href="#stud" x="60" y="30" fill="#EF4444"/>
+    <use href="#stud" x="510" y="30" fill="#EF4444"/>
+    <use href="#stud" x="540" y="30" fill="#EF4444"/>
+    
+    <!-- Floating 3D Block -->
+    <g transform="translate(480, 420) rotate(15)" filter="url(#block-shadow)">
+      <rect width="80" height="40" rx="4" fill="#3B82F6"/>
+      <use href="#stud" x="5" y="5" fill="#3B82F6"/>
+      <use href="#stud" x="35" y="5" fill="#3B82F6"/>
+      <path d="M2 2 L78 2 L78 5 L2 5 Z" fill="rgba(255,255,255,0.4)"/>
+    </g>
+
+    <!-- A big smiley face sticker -->
+    <g transform="translate(60, 850) rotate(-10)" filter="url(#block-shadow)">
+      <circle cx="40" cy="40" r="40" fill="#FBBF24" stroke="white" stroke-width="4"/>
+      <circle cx="25" cy="30" r="6" fill="#1F2937"/>
+      <circle cx="55" cy="30" r="6" fill="#1F2937"/>
+      <path d="M20 50 Q40 70 60 50" fill="none" stroke="#1F2937" stroke-width="6" stroke-linecap="round"/>
+      <path d="M10 20 A30 30 0 0 1 70 20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

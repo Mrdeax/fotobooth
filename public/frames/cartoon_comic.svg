@@ -1,0 +1,59 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Halftone dots texture -->
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000" opacity="0.15" />
+    </pattern>
+
+    <filter id="shadow">
+      <feDropShadow dx="8" dy="8" stdDeviation="0" flood-color="#000000" flood-opacity="1"/>
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- Trapeze/dynamic panels -->
+      <polygon points="40,40 560,80 560,420 40,380" fill="black"/>
+      <polygon points="40,450 560,410 560,850 40,810" fill="black"/>
+      <polygon points="40,880 560,920 560,1280 40,1240" fill="black"/>
+      <polygon points="40,1310 560,1270 560,1720 40,1760" fill="black"/>
+    </mask>
+
+    <!-- BOOM effect -->
+    <g id="boom" filter="url(#shadow)">
+      <path d="M 50 0 L 60 30 L 100 20 L 70 50 L 110 70 L 70 80 L 90 120 L 50 90 L 20 120 L 30 80 L 0 70 L 40 50 L 10 20 L 40 30 Z" fill="#ef4444" stroke="#000" stroke-width="4"/>
+      <text x="55" y="70" font-family="'Comic Sans MS', cursive, sans-serif" font-size="28" font-weight="900" font-style="italic" fill="#fbbf24" stroke="#000" stroke-width="1" text-anchor="middle">BANG!</text>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Vintage paper base -->
+    <rect width="600" height="1800" fill="#fef3c7"/>
+    <rect width="600" height="1800" fill="url(#halftone)"/>
+
+    <!-- Panel Borders (drawn behind the hole) -->
+    <!-- Panel 1 -->
+    <polygon points="30,30 570,70 570,430 30,390" fill="#fef3c7" stroke="#000" stroke-width="10" filter="url(#shadow)"/>
+    <!-- Panel 2 -->
+    <polygon points="30,440 570,400 570,860 30,820" fill="#fef3c7" stroke="#000" stroke-width="10" filter="url(#shadow)"/>
+    <!-- Panel 3 -->
+    <polygon points="30,870 570,910 570,1290 30,1250" fill="#fef3c7" stroke="#000" stroke-width="10" filter="url(#shadow)"/>
+    <!-- Panel 4 -->
+    <polygon points="30,1300 570,1260 570,1730 30,1770" fill="#fef3c7" stroke="#000" stroke-width="10" filter="url(#shadow)"/>
+
+    <!-- Speech bubble -->
+    <g transform="translate(380, 20)" filter="url(#shadow)">
+      <ellipse cx="100" cy="50" rx="80" ry="40" fill="#ffffff" stroke="#000" stroke-width="6"/>
+      <path d="M 50 80 Q 20 120 0 140 Q 30 110 80 85" fill="#ffffff" stroke="#000" stroke-width="6"/>
+      <text x="100" y="55" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="bold" fill="#000" text-anchor="middle">WOW!</text>
+    </g>
+    
+    <g transform="translate(10, 800)" filter="url(#shadow)">
+      <ellipse cx="100" cy="50" rx="80" ry="40" fill="#ffffff" stroke="#000" stroke-width="6"/>
+      <path d="M 150 80 Q 180 120 200 140 Q 170 110 120 85" fill="#ffffff" stroke="#000" stroke-width="6"/>
+      <text x="100" y="55" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="bold" fill="#000" text-anchor="middle">COOL!</text>
+    </g>
+
+    <use href="#boom" x="450" y="420" transform="scale(1.2)"/>
+    <use href="#boom" x="-20" y="1250" transform="scale(1.5)"/>
+  </g>
+</svg>

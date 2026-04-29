@@ -1,0 +1,78 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="texture" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise"/>
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply"/>
+    </filter>
+
+    <filter id="drop-shadow">
+      <feDropShadow dx="5" dy="8" stdDeviation="4" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <g transform="translate(300, 250) rotate(-6) translate(-300, -250)">
+        <rect x="60" y="80" width="480" height="340" fill="black"/>
+      </g>
+      <g transform="translate(300, 650) rotate(4) translate(-300, -650)">
+        <rect x="60" y="480" width="480" height="340" fill="black"/>
+      </g>
+      <g transform="translate(300, 1050) rotate(-3) translate(-300, -1050)">
+        <rect x="60" y="880" width="480" height="340" fill="black"/>
+      </g>
+      <g transform="translate(300, 1450) rotate(5) translate(-300, -1450)">
+        <rect x="60" y="1280" width="480" height="340" fill="black"/>
+      </g>
+    </mask>
+
+    <radialGradient id="candy-grad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </radialGradient>
+    
+    <g id="gummy-bear" filter="url(#drop-shadow)">
+      <path d="M 15 10 C 10 0, 30 0, 25 10 C 35 5, 45 15, 35 25 C 45 40, 40 50, 30 50 C 20 50, 15 40, 25 25 C 15 15, 25 5, 15 10" fill="url(#candy-grad)" />
+      <!-- glossy highlight -->
+      <path d="M 22 15 A 5 5 0 0 1 28 15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <g id="pearl" filter="url(#drop-shadow)">
+      <circle cx="10" cy="10" r="10" fill="#fdf8f5" />
+      <circle cx="7" cy="7" r="3" fill="#ffffff" />
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <rect width="600" height="1800" fill="#fbcfe8" filter="url(#texture)"/>
+    
+    <!-- Polaroid Frames -->
+    <g transform="translate(300, 250) rotate(-6) translate(-300, -250)" filter="url(#drop-shadow)">
+      <rect x="40" y="60" width="520" height="420" fill="#fff"/>
+      <rect x="60" y="80" width="480" height="340" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+    </g>
+    <g transform="translate(300, 650) rotate(4) translate(-300, -650)" filter="url(#drop-shadow)">
+      <rect x="40" y="460" width="520" height="420" fill="#fff"/>
+      <rect x="60" y="480" width="480" height="340" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+    </g>
+    <g transform="translate(300, 1050) rotate(-3) translate(-300, -1050)" filter="url(#drop-shadow)">
+      <rect x="40" y="860" width="520" height="420" fill="#fff"/>
+      <rect x="60" y="880" width="480" height="340" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+    </g>
+    <g transform="translate(300, 1450) rotate(5) translate(-300, -1450)" filter="url(#drop-shadow)">
+      <rect x="40" y="1260" width="520" height="420" fill="#fff"/>
+      <rect x="60" y="1280" width="480" height="340" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+    </g>
+
+    <!-- Decor -->
+    <use href="#gummy-bear" x="20" y="40" transform="scale(2)"/>
+    <use href="#gummy-bear" x="450" y="400" transform="scale(1.5) rotate(30)"/>
+    <use href="#pearl" x="50" y="850" transform="scale(2)"/>
+    <use href="#pearl" x="100" y="880" transform="scale(1.5)"/>
+    <use href="#gummy-bear" x="80" y="1600" transform="scale(2) rotate(-20)"/>
+    
+    <!-- Washi tape -->
+    <rect x="250" y="20" width="100" height="30" fill="rgba(167, 139, 250, 0.6)" transform="rotate(-10 250 20)"/>
+    <rect x="250" y="820" width="100" height="30" fill="rgba(96, 165, 250, 0.6)" transform="rotate(15 250 820)"/>
+  </g>
+</svg>

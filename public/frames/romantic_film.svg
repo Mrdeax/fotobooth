@@ -1,0 +1,59 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <rect x="50" y="60" width="500" height="360" fill="black"/>
+      <rect x="50" y="470" width="500" height="360" fill="black"/>
+      <rect x="50" y="880" width="500" height="360" fill="black"/>
+      <rect x="50" y="1290" width="500" height="360" fill="black"/>
+    </mask>
+
+    <!-- Film sprockets -->
+    <pattern id="sprockets" width="600" height="40" patternUnits="userSpaceOnUse">
+      <rect x="15" y="10" width="15" height="20" rx="3" fill="#f8fafc"/>
+      <rect x="570" y="10" width="15" height="20" rx="3" fill="#f8fafc"/>
+    </pattern>
+
+    <!-- Edge text details -->
+    <g id="kodak">
+      <text x="-80" y="30" font-family="monospace" font-size="14" fill="#a1a1aa" transform="rotate(-90)">KODAK PORTRA 400</text>
+      <text x="-250" y="30" font-family="monospace" font-size="14" fill="#a1a1aa" transform="rotate(-90)">TX 12 ▷</text>
+    </g>
+    <g id="kodak-right">
+      <text x="80" y="-570" font-family="monospace" font-size="14" fill="#a1a1aa" transform="rotate(90)">KODAK PORTRA 400</text>
+      <text x="250" y="-570" font-family="monospace" font-size="14" fill="#a1a1aa" transform="rotate(90)">TX 12 ▷</text>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Film base (very dark grey, almost black) -->
+    <rect width="600" height="1800" fill="#18181b"/>
+    
+    <!-- Sprocket holes -->
+    <rect width="600" height="1800" fill="url(#sprockets)"/>
+
+    <!-- Yellow film branding lines -->
+    <line x1="40" y1="0" x2="40" y2="1800" stroke="#facc15" stroke-width="2" opacity="0.6"/>
+    <line x1="560" y1="0" x2="560" y2="1800" stroke="#facc15" stroke-width="2" opacity="0.6"/>
+
+    <!-- Edge texts repeated -->
+    <use href="#kodak" x="0" y="400"/>
+    <use href="#kodak" x="0" y="1000"/>
+    <use href="#kodak" x="0" y="1600"/>
+    
+    <use href="#kodak-right" x="0" y="-400"/>
+    <use href="#kodak-right" x="0" y="-1000"/>
+    <use href="#kodak-right" x="0" y="-1600"/>
+
+    <!-- Timestamp markers -->
+    <text x="50" y="1700" font-family="monospace" font-size="24" fill="#facc15">2026.10.24  14:32</text>
+    <text x="50" y="1740" font-family="monospace" font-size="24" fill="#ef4444">REC ●</text>
+    
+    <rect x="450" y="1680" width="100" height="40" fill="none" stroke="white" stroke-width="4"/>
+    <rect x="460" y="1690" width="40" height="20" fill="white"/>
+  </g>
+</svg>

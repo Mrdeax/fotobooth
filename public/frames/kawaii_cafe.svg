@@ -1,0 +1,72 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Soft Pastel Gradient -->
+    <linearGradient id="pastel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0f5" />
+      <stop offset="50%" stop-color="#ffe4e1" />
+      <stop offset="100%" stop-color="#fadadd" />
+    </linearGradient>
+
+    <!-- Cream Shadow -->
+    <filter id="cream-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#d8a9a9" flood-opacity="0.6"/>
+    </filter>
+
+    <!-- Sprinkles component -->
+    <g id="sprinkle">
+      <rect width="6" height="20" rx="3" fill="inherit" filter="url(#cream-shadow)"/>
+      <rect x="1" y="2" width="2" height="16" rx="1" fill="rgba(255,255,255,0.5)"/>
+    </g>
+
+    <!-- Cutout Mask -->
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- Scalloped/wavy borders using overlapping circles in SVG mask -->
+      <rect x="50" y="80" width="500" height="360" rx="30" fill="black"/>
+      <rect x="50" y="480" width="500" height="360" rx="30" fill="black"/>
+      <rect x="50" y="880" width="500" height="360" rx="30" fill="black"/>
+      <rect x="50" y="1280" width="500" height="360" rx="30" fill="black"/>
+    </mask>
+
+    <linearGradient id="cherry-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0844" />
+      <stop offset="100%" stop-color="#ffb199" />
+    </linearGradient>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <rect width="600" height="1800" fill="url(#pastel)"/>
+
+    <!-- Whipped Cream Borders (overlapping white circles) -->
+    <!-- A big thick white path simulating piped frosting -->
+    <rect x="30" y="60" width="540" height="400" rx="40" fill="none" stroke="white" stroke-width="40" filter="url(#cream-shadow)"/>
+    <rect x="30" y="460" width="540" height="400" rx="40" fill="none" stroke="white" stroke-width="40" filter="url(#cream-shadow)"/>
+    <rect x="30" y="860" width="540" height="400" rx="40" fill="none" stroke="white" stroke-width="40" filter="url(#cream-shadow)"/>
+    <rect x="30" y="1260" width="540" height="400" rx="40" fill="none" stroke="white" stroke-width="40" filter="url(#cream-shadow)"/>
+
+    <!-- Add internal piped detail lines -->
+    <rect x="40" y="70" width="520" height="380" rx="35" fill="none" stroke="#ffe4e1" stroke-width="5" opacity="0.5"/>
+    
+    <!-- 3D Cherries -->
+    <g transform="translate(520, 40) rotate(15)">
+      <circle cx="20" cy="40" r="15" fill="url(#cherry-grad)" filter="url(#cream-shadow)"/>
+      <circle cx="15" cy="35" r="4" fill="white" opacity="0.8"/>
+      <path d="M20 25 Q30 5 45 15" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(30, 840) rotate(-20)">
+      <circle cx="20" cy="40" r="15" fill="url(#cherry-grad)" filter="url(#cream-shadow)"/>
+      <circle cx="15" cy="35" r="4" fill="white" opacity="0.8"/>
+      <path d="M20 25 Q30 5 45 15" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Sprinkles scattered everywhere -->
+    <use href="#sprinkle" x="80" y="40" fill="#38bdf8" transform="rotate(45 80 40)"/>
+    <use href="#sprinkle" x="400" y="30" fill="#f472b6" transform="rotate(-30 400 30)"/>
+    <use href="#sprinkle" x="50" y="450" fill="#a78bfa" transform="rotate(15 50 450)"/>
+    <use href="#sprinkle" x="530" y="600" fill="#facc15" transform="rotate(80 530 600)"/>
+    <use href="#sprinkle" x="20" y="1250" fill="#fb923c" transform="rotate(-45 20 1250)"/>
+    <use href="#sprinkle" x="480" y="1660" fill="#2dd4bf" transform="rotate(60 480 1660)"/>
+    <use href="#sprinkle" x="200" y="1700" fill="#f472b6" transform="rotate(20 200 1700)"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Parchment paper texture -->
+    <filter id="parchment" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.95 0 0 0  0 0.85 0 0 0  0 0 0 0.3 0" in="noise" result="coloredNoise" />
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply" />
+    </filter>
+
+    <!-- 3D Wax Seal filter -->
+    <filter id="wax-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+      <feSpecularLighting surfaceScale="5" specularConstant="1" specularExponent="30" lighting-color="#fff">
+        <fePointLight x="-20" y="-20" z="100" />
+      </feSpecularLighting>
+      <feComposite operator="in" in2="SourceAlpha" />
+      <feComposite operator="arithmetic" k1="0" k2="1" k3="1" k4="0" in2="SourceGraphic" />
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <rect x="50" y="50" width="500" height="380" fill="black"/>
+      <rect x="50" y="480" width="500" height="380" fill="black"/>
+      <rect x="50" y="910" width="500" height="380" fill="black"/>
+      <rect x="50" y="1340" width="500" height="380" fill="black"/>
+    </mask>
+
+    <g id="wax-seal" filter="url(#wax-shadow)">
+      <!-- Irregular wax blob -->
+      <path d="M 40 10 C 60 -5, 80 15, 90 40 C 95 65, 80 85, 55 95 C 25 100, -5 75, 5 45 C 10 20, 20 20, 40 10 Z" fill="#991b1b"/>
+      <circle cx="48" cy="48" r="30" fill="none" stroke="#7f1d1d" stroke-width="4"/>
+      <!-- Heart imprint -->
+      <path d="M 48 55 A 10 10 0 0 0 65 40 A 10 10 0 0 0 48 35 A 10 10 0 0 0 31 40 A 10 10 0 0 0 48 55 Z" fill="none" stroke="#dc2626" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Vintage paper base -->
+    <rect width="600" height="1800" fill="#fef08a" filter="url(#parchment)"/>
+
+    <!-- Gold Foil Borders -->
+    <rect x="30" y="30" width="540" height="420" fill="none" stroke="#ca8a04" stroke-width="8" opacity="0.8"/>
+    <rect x="40" y="40" width="520" height="400" fill="none" stroke="#fef08a" stroke-width="2"/>
+    
+    <rect x="30" y="460" width="540" height="420" fill="none" stroke="#ca8a04" stroke-width="8" opacity="0.8"/>
+    <rect x="40" y="470" width="520" height="400" fill="none" stroke="#fef08a" stroke-width="2"/>
+
+    <rect x="30" y="890" width="540" height="420" fill="none" stroke="#ca8a04" stroke-width="8" opacity="0.8"/>
+    <rect x="40" y="900" width="520" height="400" fill="none" stroke="#fef08a" stroke-width="2"/>
+
+    <rect x="30" y="1320" width="540" height="420" fill="none" stroke="#ca8a04" stroke-width="8" opacity="0.8"/>
+    <rect x="40" y="1330" width="520" height="400" fill="none" stroke="#fef08a" stroke-width="2"/>
+
+    <!-- Calligraphy text details -->
+    <text x="300" y="1770" font-family="'Brush Script MT', cursive" font-size="36" fill="#78350f" text-anchor="middle">With all my heart</text>
+    <path d="M 120 1760 Q 200 1740 300 1775 T 480 1760" fill="none" stroke="#d97706" stroke-width="2"/>
+
+    <!-- Wax seals at corners -->
+    <use href="#wax-seal" x="-10" y="-10"/>
+    <use href="#wax-seal" x="480" y="400" transform="rotate(45 530 450)"/>
+    <use href="#wax-seal" x="-10" y="840" transform="rotate(-30 40 890)"/>
+    <use href="#wax-seal" x="490" y="1260" transform="rotate(75 540 1310)"/>
+    <use href="#wax-seal" x="250" y="1680" transform="rotate(15 300 1730) scale(1.2)"/>
+  </g>
+</svg>

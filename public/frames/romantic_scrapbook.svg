@@ -1,0 +1,85 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Paper Texture -->
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.95 0 0 0  0 0.85 0 0 0  0 0 0 0.25 0" in="noise" result="coloredNoise" />
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply" />
+    </filter>
+
+    <filter id="photo-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+
+    <linearGradient id="washi1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(255, 182, 193, 0.7)" />
+      <stop offset="100%" stop-color="rgba(255, 105, 180, 0.7)" />
+    </linearGradient>
+
+    <!-- Torn Edge Washi Tape -->
+    <g id="washi-tape">
+      <rect width="120" height="30" fill="url(#washi1)" filter="url(#photo-shadow)"/>
+      <path d="M0 0 L5 5 L0 10 L5 15 L0 20 L5 25 L0 30 Z M120 0 L115 5 L120 10 L115 15 L120 20 L115 25 L120 30 Z" fill="white" opacity="0.3" transform="scale(1)"/>
+    </g>
+
+    <!-- Cutout Mask -->
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- The photos are polaroid shaped, so they need slightly angled masks -->
+      <!-- We use standard grid slots in frontend, but we can make the mask sligthly larger an let frontend rotate the photos via slots rotation! -->
+      <!-- Wait, if we use mask, the video underneath will just show through. For the scrapbook, the polaroid border IS the frame. -->
+      <!-- For overlapping polaroids, the hole needs to match the polaroid rotation. -->
+      <!-- Grid 1: rotated -2 deg -->
+      <g transform="translate(300, 240) rotate(-2) translate(-300, -240)">
+        <rect x="50" y="40" width="500" height="380" fill="black"/>
+      </g>
+      <!-- Grid 2: rotated 3 deg -->
+      <g transform="translate(300, 680) rotate(3) translate(-300, -680)">
+        <rect x="50" y="480" width="500" height="380" fill="black"/>
+      </g>
+      <!-- Grid 3: rotated -1 deg -->
+      <g transform="translate(300, 1120) rotate(-1) translate(-300, -1120)">
+        <rect x="50" y="920" width="500" height="380" fill="black"/>
+      </g>
+      <!-- Grid 4: rotated 2 deg -->
+      <g transform="translate(300, 1560) rotate(2) translate(-300, -1560)">
+        <rect x="50" y="1360" width="500" height="380" fill="black"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Kraft Paper Base -->
+    <rect width="600" height="1800" fill="#d2b48c" filter="url(#paper)"/>
+
+    <!-- Polaroid Borders (drawn behind the hole with the same rotation, larger than the hole) -->
+    <g transform="translate(300, 240) rotate(-2) translate(-300, -240)">
+      <rect x="30" y="20" width="540" height="420" fill="#fdfbf7" filter="url(#photo-shadow)"/>
+      <rect x="50" y="40" width="500" height="380" fill="none" stroke="#ddd" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(300, 680) rotate(3) translate(-300, -680)">
+      <rect x="30" y="460" width="540" height="420" fill="#fdfbf7" filter="url(#photo-shadow)"/>
+      <rect x="50" y="480" width="500" height="380" fill="none" stroke="#ddd" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(300, 1120) rotate(-1) translate(-300, -1120)">
+      <rect x="30" y="900" width="540" height="420" fill="#fdfbf7" filter="url(#photo-shadow)"/>
+      <rect x="50" y="920" width="500" height="380" fill="none" stroke="#ddd" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(300, 1560) rotate(2) translate(-300, -1560)">
+      <rect x="30" y="1340" width="540" height="420" fill="#fdfbf7" filter="url(#photo-shadow)"/>
+      <rect x="50" y="1360" width="500" height="380" fill="none" stroke="#ddd" stroke-width="1"/>
+    </g>
+
+    <!-- Washi Tape Overlays -->
+    <use href="#washi-tape" x="250" y="10" transform="translate(250, 10) rotate(-15) translate(-250, -10)"/>
+    <use href="#washi-tape" x="480" y="420" transform="translate(480, 420) rotate(25) translate(-480, -420)"/>
+    <use href="#washi-tape" x="20" y="880" transform="translate(20, 880) rotate(-45) translate(-20, -880)"/>
+    <use href="#washi-tape" x="250" y="1310" transform="translate(250, 1310) rotate(10) translate(-250, -1310)"/>
+    
+    <!-- Handwriting Deco -->
+    <text x="500" y="1760" font-family="'Brush Script MT', cursive, sans-serif" font-size="32" fill="#4a3b32" transform="rotate(-5 500 1760)">Our Diary ♡</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fairy-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5f5" />
+      <stop offset="50%" stop-color="#fed7aa" />
+      <stop offset="100%" stop-color="#fbcfe8" />
+    </linearGradient>
+
+    <filter id="crystal-glow">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#fbbf24" flood-opacity="0.4"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- Rounded star/flower mask holes -->
+      <g transform="translate(300, 240)">
+        <path d="M 0 -180 Q 50 -50 180 0 Q 50 50 0 180 Q -50 50 -180 0 Q -50 -50 0 -180" fill="black"/>
+      </g>
+      <g transform="translate(300, 680)">
+        <path d="M 0 -180 Q 50 -50 180 0 Q 50 50 0 180 Q -50 50 -180 0 Q -50 -50 0 -180" fill="black"/>
+      </g>
+      <g transform="translate(300, 1120)">
+        <path d="M 0 -180 Q 50 -50 180 0 Q 50 50 0 180 Q -50 50 -180 0 Q -50 -50 0 -180" fill="black"/>
+      </g>
+      <g transform="translate(300, 1560)">
+        <path d="M 0 -180 Q 50 -50 180 0 Q 50 50 0 180 Q -50 50 -180 0 Q -50 -50 0 -180" fill="black"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <rect width="600" height="1800" fill="url(#fairy-grad)"/>
+    
+    <!-- Butterfly Wings / Crystal Borders -->
+    <g transform="translate(300, 240)">
+      <path d="M 0 -185 Q 55 -55 185 0 Q 55 55 0 185 Q -55 55 -185 0 Q -55 -55 0 -185" fill="none" stroke="#fbbf24" stroke-width="10" filter="url(#crystal-glow)"/>
+      <path d="M 0 -195 Q 65 -65 195 0 Q 65 65 0 195 Q -65 65 -195 0 Q -65 -65 0 -195" fill="none" stroke="white" stroke-width="4" opacity="0.6"/>
+    </g>
+    <g transform="translate(300, 680)">
+      <path d="M 0 -185 Q 55 -55 185 0 Q 55 55 0 185 Q -55 55 -185 0 Q -55 -55 0 -185" fill="none" stroke="#fbbf24" stroke-width="10" filter="url(#crystal-glow)"/>
+    </g>
+    <g transform="translate(300, 1120)">
+      <path d="M 0 -185 Q 55 -55 185 0 Q 55 55 0 185 Q -55 55 -185 0 Q -55 -55 0 -185" fill="none" stroke="#fbbf24" stroke-width="10" filter="url(#crystal-glow)"/>
+    </g>
+    <g transform="translate(300, 1560)">
+      <path d="M 0 -185 Q 55 -55 185 0 Q 55 55 0 185 Q -55 55 -185 0 Q -55 -55 0 -185" fill="none" stroke="#fbbf24" stroke-width="10" filter="url(#crystal-glow)"/>
+    </g>
+
+    <!-- Pearls/Orbs -->
+    <circle cx="50" cy="50" r="15" fill="white" filter="url(#crystal-glow)"/>
+    <circle cx="550" cy="200" r="10" fill="white" filter="url(#crystal-glow)"/>
+    <circle cx="80" cy="460" r="20" fill="white" filter="url(#crystal-glow)"/>
+    <circle cx="520" cy="900" r="12" fill="white" filter="url(#crystal-glow)"/>
+    <circle cx="100" cy="1350" r="18" fill="white" filter="url(#crystal-glow)"/>
+    <circle cx="480" cy="1750" r="15" fill="white" filter="url(#crystal-glow)"/>
+  </g>
+</svg>

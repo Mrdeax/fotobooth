@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Cute Bunny Ears -->
+  <path d="M40,90 C20,50 30,10 50,10 C70,10 60,60 50,90 Z" fill="#ffb6c1" stroke="#ff69b4" stroke-width="4"/>
+  <path d="M44,80 C32,50 40,22 50,22 C60,22 54,50 48,80 Z" fill="#fff0f5"/>
+  
+  <path d="M80,90 C100,50 90,10 70,10 C50,10 60,60 70,90 Z" fill="#ffb6c1" stroke="#ff69b4" stroke-width="4"/>
+  <path d="M76,80 C88,50 80,22 70,22 C60,22 66,50 72,80 Z" fill="#fff0f5"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1800" width="600" height="1800">
+  <defs>
+    <!-- Off white textured background -->
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.1 0" />
+    </filter>
+
+    <mask id="coquette-holes">
+      <rect width="600" height="1800" fill="white" />
+      
+      <!-- 6 Oval Slots -->
+      <!-- Row 1 -->
+      <ellipse cx="170" cy="220" rx="130" ry="160" fill="black" />
+      <ellipse cx="430" cy="220" rx="130" ry="160" fill="black" />
+      <!-- Row 2 -->
+      <ellipse cx="170" cy="620" rx="130" ry="160" fill="black" />
+      <ellipse cx="430" cy="620" rx="130" ry="160" fill="black" />
+      <!-- Row 3 -->
+      <ellipse cx="170" cy="1020" rx="130" ry="160" fill="black" />
+      <ellipse cx="430" cy="1020" rx="130" ry="160" fill="black" />
+      <!-- Row 4 -->
+      <ellipse cx="170" cy="1420" rx="130" ry="160" fill="black" />
+      <ellipse cx="430" cy="1420" rx="130" ry="160" fill="black" />
+    </mask>
+
+    <g id="ribbon">
+      <!-- A cute large pink ribbon -->
+      <path d="M 0 0 Q -50 -50 -100 -20 Q -150 10 -100 50 Q -50 90 0 20 Z" fill="#FFC0CB" />
+      <path d="M 0 0 Q 50 -50 100 -20 Q 150 10 100 50 Q 50 90 0 20 Z" fill="#FFC0CB" />
+      <circle cx="0" cy="10" r="25" fill="#FFB6C1" />
+      <path d="M 0 20 Q -20 80 -60 120" fill="none" stroke="#FFC0CB" stroke-width="25" stroke-linecap="round" />
+      <path d="M 0 20 Q 20 80 60 120" fill="none" stroke="#FFC0CB" stroke-width="25" stroke-linecap="round" />
+    </g>
+
+    <circle id="pearl" cx="0" cy="0" r="8" fill="#FFF" stroke="#E0E0E0" stroke-width="2" />
+  </defs>
+
+  <!-- Base Cream Color -->
+  <rect width="600" height="1800" fill="#FFF5EE" mask="url(#coquette-holes)" />
+  <!-- Grain Overlay for cream texture -->
+  <rect width="600" height="1800" filter="url(#noise)" mask="url(#coquette-holes)" opacity="0.6" />
+
+  <!-- Intricate lace borders for the ovals -->
+  <!-- We'll just put standard soft borders for SVG simplicity to avoid 10MB SVG -->
+  <ellipse cx="170" cy="220" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  <ellipse cx="430" cy="220" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  
+  <ellipse cx="170" cy="620" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  <ellipse cx="430" cy="620" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  
+  <ellipse cx="170" cy="1020" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  <ellipse cx="430" cy="1020" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  
+  <ellipse cx="170" cy="1420" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+  <ellipse cx="430" cy="1420" rx="130" ry="160" fill="none" stroke="#FFD1DC" stroke-width="8" stroke-dasharray="15 15" stroke-linecap="round"/>
+
+  <!-- Decorations -->
+  <!-- Giant Top Ribbon -->
+  <use href="#ribbon" x="300" y="50" transform="scale(1.2) translate(-50, 0)" />
+  
+  <!-- Mini Ribbons -->
+  <use href="#ribbon" x="300" y="420" transform="scale(0.5)" />
+  <use href="#ribbon" x="300" y="820" transform="scale(0.5)" />
+  <use href="#ribbon" x="300" y="1220" transform="scale(0.5)" />
+  <use href="#ribbon" x="300" y="1590" transform="scale(0.5)" />
+
+  <!-- Random scattered pearls -->
+  <use href="#pearl" x="50" y="400" />
+  <use href="#pearl" x="550" y="450" />
+  <use href="#pearl" x="30" y="800" />
+  <use href="#pearl" x="570" y="1100" />
+  <use href="#pearl" x="70" y="1500" />
+
+  <!-- Sprinkles (Small colored rectangles) -->
+  <rect x="20" y="150" width="8" height="25" rx="4" fill="#E6E6FA" transform="rotate(45 20 150)" />
+  <rect x="560" y="300" width="8" height="25" rx="4" fill="#98FB98" transform="rotate(-30 560 300)" />
+  <rect x="300" y="620" width="8" height="25" rx="4" fill="#FFB6C1" transform="rotate(15 300 620)" />
+  <rect x="50" y="1200" width="8" height="25" rx="4" fill="#E6E6FA" transform="rotate(80 50 1200)" />
+  <rect x="550" y="1300" width="8" height="25" rx="4" fill="#FFB6C1" transform="rotate(-60 550 1300)" />
+
+  <!-- Script Text -->
+  <text x="300" y="1740" font-family="Brush Script MT, cursive" font-size="70" fill="#FF1493" text-anchor="middle">Coquette Club</text>
+  <text x="300" y="1780" font-family="sans-serif" font-size="20" font-weight="300" fill="#FF69B4" text-anchor="middle" letter-spacing="5">EST. 2026</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- EVA foam texture -->
+    <filter id="foam" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise" />
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="multiply" />
+    </filter>
+
+    <filter id="puff-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Bevel for the puffy 3D look -->
+    <filter id="bevel">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feSpecularLighting in="blur" surfaceScale="5" specularConstant="1" specularExponent="20" lighting-color="#white" result="specOut">
+        <fePointLight x="-50" y="-50" z="200" />
+      </feSpecularLighting>
+      <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specOut" />
+      <feComposite in="SourceGraphic" in2="specOut" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" />
+    </filter>
+
+    <!-- 3D Puffy Daisy -->
+    <g id="daisy" filter="url(#puff-shadow)">
+      <circle cx="50" cy="20" r="20" fill="#ffffff" filter="url(#bevel)"/>
+      <circle cx="80" cy="50" r="20" fill="#ffffff" filter="url(#bevel)"/>
+      <circle cx="65" cy="85" r="20" fill="#ffffff" filter="url(#bevel)"/>
+      <circle cx="25" cy="85" r="20" fill="#ffffff" filter="url(#bevel)"/>
+      <circle cx="10" cy="50" r="20" fill="#ffffff" filter="url(#bevel)"/>
+      <circle cx="45" cy="52" r="25" fill="#facc15" filter="url(#bevel)"/> <!-- Yellow center -->
+    </g>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <circle cx="300" cy="260" r="200" fill="black"/>
+      <circle cx="300" cy="680" r="200" fill="black"/>
+      <circle cx="300" cy="1100" r="200" fill="black"/>
+      <circle cx="300" cy="1520" r="200" fill="black"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Lime Green base foam -->
+    <rect width="600" height="1800" fill="#84cc16" filter="url(#foam)"/>
+
+    <!-- Puffy borders around the circular holes -->
+    <circle cx="300" cy="260" r="220" fill="none" stroke="#f97316" stroke-width="40" filter="url(#bevel)"/>
+    <circle cx="300" cy="680" r="220" fill="none" stroke="#d946ef" stroke-width="40" filter="url(#bevel)"/>
+    <circle cx="300" cy="1100" r="220" fill="none" stroke="#0ea5e9" stroke-width="40" filter="url(#bevel)"/>
+    <circle cx="300" cy="1520" r="220" fill="none" stroke="#f43f5e" stroke-width="40" filter="url(#bevel)"/>
+
+    <!-- Sticker Bomb Daises -->
+    <use href="#daisy" x="-10" y="20" transform="scale(1.5)"/>
+    <use href="#daisy" x="420" y="60" transform="scale(1.2)"/>
+    <use href="#daisy" x="20" y="450" transform="scale(1)"/>
+    <use href="#daisy" x="480" y="480" transform="scale(1.8)"/>
+    <use href="#daisy" x="-30" y="850" transform="scale(1.4)"/>
+    <use href="#daisy" x="440" y="900" transform="scale(1.2)"/>
+    <use href="#daisy" x="10" y="1250" transform="scale(2)"/>
+    <use href="#daisy" x="460" y="1300" transform="scale(0.8)"/>
+    <use href="#daisy" x="220" y="1650" transform="scale(1.6)"/>
+  </g>
+</svg>

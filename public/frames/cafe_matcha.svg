@@ -1,0 +1,81 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Matcha latte liquid gradient and froth texture -->
+    <linearGradient id="matcha" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bbf7d0" />
+      <stop offset="50%" stop-color="#86efac" />
+      <stop offset="100%" stop-color="#4ade80" />
+    </linearGradient>
+
+    <filter id="froth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise" />
+      <feBlend in="SourceGraphic" in2="coloredNoise" mode="screen" />
+    </filter>
+
+    <filter id="shadow">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Circular masks for photos, like cup tops -->
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <circle cx="300" cy="280" r="180" fill="black"/>
+      <circle cx="300" cy="680" r="180" fill="black"/>
+      <circle cx="300" cy="1080" r="180" fill="black"/>
+      <circle cx="300" cy="1480" r="180" fill="black"/>
+    </mask>
+
+    <!-- 3D Matcha Cookie / Leaf -->
+    <g id="cookie" filter="url(#shadow)">
+      <circle cx="30" cy="30" r="30" fill="#a16207" />
+      <circle cx="30" cy="30" r="26" fill="#ca8a04" />
+      <!-- Chocolate chips -->
+      <circle cx="15" cy="20" r="4" fill="#4ade80" />
+      <circle cx="45" cy="25" r="5" fill="#4ade80" />
+      <circle cx="25" cy="45" r="3" fill="#4ade80" />
+      <circle cx="35" cy="15" r="4" fill="#4ade80" />
+    </g>
+
+    <!-- Milk swirl on the surface -->
+    <g id="swirl">
+      <path d="M 0 0 Q 30 50 60 0 T 120 0 T 180 0" fill="none" stroke="white" stroke-width="15" stroke-linecap="round" filter="url(#froth)"/>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Matcha base -->
+    <rect width="600" height="1800" fill="url(#matcha)" filter="url(#froth)"/>
+
+    <!-- Cup rims -->
+    <circle cx="300" cy="280" r="200" fill="none" stroke="white" stroke-width="40" filter="url(#shadow)"/>
+    <circle cx="300" cy="680" r="200" fill="none" stroke="white" stroke-width="40" filter="url(#shadow)"/>
+    <circle cx="300" cy="1080" r="200" fill="none" stroke="white" stroke-width="40" filter="url(#shadow)"/>
+    <circle cx="300" cy="1480" r="200" fill="none" stroke="white" stroke-width="40" filter="url(#shadow)"/>
+
+    <!-- Froth overlaps inside the cup slightly -->
+    <circle cx="300" cy="280" r="190" fill="none" stroke="#f0fdf4" stroke-width="10" opacity="0.8"/>
+    <circle cx="300" cy="680" r="190" fill="none" stroke="#f0fdf4" stroke-width="10" opacity="0.8"/>
+    <circle cx="300" cy="1080" r="190" fill="none" stroke="#f0fdf4" stroke-width="10" opacity="0.8"/>
+    <circle cx="300" cy="1480" r="190" fill="none" stroke="#f0fdf4" stroke-width="10" opacity="0.8"/>
+
+    <!-- 3D Decor -->
+    <use href="#cookie" x="40" y="80" transform="scale(1.2)"/>
+    <use href="#cookie" x="450" y="440" transform="scale(1.5)"/>
+    <use href="#cookie" x="20" y="850" transform="scale(0.8)"/>
+    <use href="#cookie" x="420" y="1250" transform="scale(1.3)"/>
+    <use href="#cookie" x="60" y="1650" transform="scale(1.6)"/>
+
+    <!-- Straw -->
+    <g transform="translate(140, 40) rotate(-15)" filter="url(#shadow)">
+      <rect width="30" height="150" fill="#facc15" rx="15"/>
+      <path d="M 0 30 L 30 50 M 0 80 L 30 100" stroke="white" stroke-width="10"/>
+    </g>
+    <g transform="translate(420, 440) rotate(25)" filter="url(#shadow)">
+      <rect width="30" height="150" fill="#facc15" rx="15"/>
+      <path d="M 0 30 L 30 50 M 0 80 L 30 100" stroke="white" stroke-width="10"/>
+    </g>
+
+    <text x="300" y="1760" font-family="script, cursive" font-size="48" font-weight="bold" fill="white" filter="url(#shadow)" text-anchor="middle">Matcha Love</text>
+  </g>
+</svg>

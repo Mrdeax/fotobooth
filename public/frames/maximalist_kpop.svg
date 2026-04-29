@@ -1,0 +1,62 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Holographic Background -->
+    <linearGradient id="holo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9a9e" />
+      <stop offset="20%" stop-color="#fecfef" />
+      <stop offset="40%" stop-color="#a1c4fd" />
+      <stop offset="60%" stop-color="#fdcbf1" />
+      <stop offset="80%" stop-color="#e0c3fc" />
+      <stop offset="100%" stop-color="#8fd3f4" />
+    </linearGradient>
+    
+    <!-- 3D Sticker Drop Shadow -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Star Component -->
+    <g id="star">
+      <polygon points="25,2.5 31,17.5 48,17.5 34,27.5 39,42.5 25,32.5 11,42.5 16,27.5 2,17.5 19,17.5" fill="white" filter="url(#shadow)" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="25,2.5 31,17.5 48,17.5 34,27.5 39,42.5 25,32.5 11,42.5 16,27.5 2,17.5 19,17.5" fill="#FF1493"/>
+      <!-- Highlight -->
+      <path d="M25 7 L30 19 L40 19 L32 26 Z" fill="rgba(255,255,255,0.6)"/>
+    </g>
+
+    <!-- Cutout Mask -->
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <rect x="40" y="80" width="520" height="360" rx="15" fill="black"/>
+      <rect x="40" y="480" width="520" height="360" rx="15" fill="black"/>
+      <rect x="40" y="880" width="520" height="360" rx="15" fill="black"/>
+      <rect x="40" y="1280" width="520" height="360" rx="15" fill="black"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Base -->
+    <rect width="600" height="1800" fill="url(#holo)"/>
+    
+    <!-- Toploader Border -->
+    <rect x="15" y="15" width="570" height="1770" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="12" rx="20" />
+    <rect x="25" y="25" width="550" height="1750" fill="none" stroke="#FF1493" stroke-width="2" rx="10" />
+
+    <!-- Grid Borders -->
+    <rect x="40" y="80" width="520" height="360" rx="15" fill="none" stroke="white" stroke-width="8" filter="url(#shadow)"/>
+    <rect x="40" y="480" width="520" height="360" rx="15" fill="none" stroke="white" stroke-width="8" filter="url(#shadow)"/>
+    <rect x="40" y="880" width="520" height="360" rx="15" fill="none" stroke="white" stroke-width="8" filter="url(#shadow)"/>
+    <rect x="40" y="1280" width="520" height="360" rx="15" fill="none" stroke="white" stroke-width="8" filter="url(#shadow)"/>
+
+    <!-- Sticker Bomb Decorations -->
+    <use href="#star" x="20" y="50" transform="scale(1.5)" />
+    <use href="#star" x="350" y="20" transform="scale(1.2)" />
+    <use href="#star" x="400" y="420" transform="scale(2)" />
+    <use href="#star" x="10" y="800" transform="scale(1.8) rotate(15)" />
+    <use href="#star" x="380" y="1200" transform="scale(1.5) rotate(-10)" />
+    <use href="#star" x="200" y="1650" transform="scale(2.5) rotate(25)" />
+    
+    <!-- Text / Decals -->
+    <text x="300" y="1720" font-family="sans-serif" font-weight="900" font-size="48" fill="white" filter="url(#shadow)" text-anchor="middle" transform="rotate(-5 300 1720)">L O V E   I D O L</text>
+    <text x="300" y="1720" font-family="sans-serif" font-weight="900" font-size="48" fill="#FF1493" text-anchor="middle" transform="rotate(-5 300 1720)">L O V E   I D O L</text>
+  </g>
+</svg>

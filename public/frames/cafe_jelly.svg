@@ -1,0 +1,51 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gummy texture with translucent look -->
+    <radialGradient id="gummy" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fbcfe8" />
+      <stop offset="40%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </radialGradient>
+
+    <!-- Refraction/Glass effect for thick jelly -->
+    <filter id="glass">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feDisplacementMap in="SourceGraphic" in2="blur" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#818cf8" flood-opacity="0.5"/>
+    </filter>
+
+    <mask id="cutout">
+      <rect width="600" height="1800" fill="white"/>
+      <!-- Organic blob shapes -->
+      <path d="M 300 100 C 500 100, 500 400, 300 400 C 100 400, 100 100, 300 100 Z" fill="black"/>
+      <path d="M 300 500 C 500 500, 550 800, 300 800 C 50 800, 100 500, 300 500 Z" fill="black"/>
+      <path d="M 300 900 C 500 900, 450 1200, 300 1200 C 150 1200, 100 900, 300 900 Z" fill="black"/>
+      <path d="M 300 1300 C 550 1300, 500 1600, 300 1600 C 50 1600, 50 1300, 300 1300 Z" fill="black"/>
+    </mask>
+
+    <g id="jelly-star" filter="url(#glass)">
+      <path d="M 50 0 L 60 30 L 100 40 L 60 50 L 50 100 L 40 50 L 0 40 L 40 30 Z" fill="#2dd4bf" stroke="rgba(255,255,255,0.8)" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <g mask="url(#cutout)">
+    <!-- Jelly liquid background -->
+    <rect width="600" height="1800" fill="url(#gummy)"/>
+    
+    <!-- Thick jelly rims -->
+    <path d="M 300 80 C 520 80, 520 420, 300 420 C 80 420, 80 80, 300 80 Z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="30" filter="url(#glass)"/>
+    <path d="M 300 480 C 520 480, 570 820, 300 820 C 30 820, 80 480, 300 480 Z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="30" filter="url(#glass)"/>
+    <path d="M 300 880 C 520 880, 470 1220, 300 1220 C 130 1220, 80 880, 300 880 Z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="30" filter="url(#glass)"/>
+    <path d="M 300 1280 C 570 1280, 520 1620, 300 1620 C 30 1620, 30 1280, 300 1280 Z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="30" filter="url(#glass)"/>
+
+    <!-- Gummy stars suspended inside -->
+    <use href="#jelly-star" x="40" y="40" transform="scale(0.8)"/>
+    <use href="#jelly-star" x="460" y="380" transform="scale(1.2) rotate(45)"/>
+    <use href="#jelly-star" x="20" y="800" transform="scale(1.5)"/>
+    <use href="#jelly-star" x="450" y="1200" transform="scale(0.9) rotate(20)"/>
+    <use href="#jelly-star" x="60" y="1600" transform="scale(1.4) rotate(-30)"/>
+
+    <!-- Sugar coating texture -->
+    <rect width="600" height="1800" fill="white" filter="url(#glass)" opacity="0.1"/>
+  </g>
+</svg>
